@@ -481,10 +481,12 @@ class ChunkerRepeat(io.ComfyNode):
             )
             astart = (start * samples_per_frame) + samples_already_collected
             aend = end * samples_per_frame
-            out_audio.append({
-                "waveform": audio["waveform"][:, :, astart:aend],
-                "sample_rate": audio["sample_rate"],
-            })
+            audio_chunk = audio["waveform"][:, :, astart:aend]
+            if audio_chunk.shape[-1] > 0:
+                out_audio.append({
+                    "waveform": audio_chunk,
+                    "sample_rate": audio["sample_rate"],
+                })
 
         if w is None:
             w = 512

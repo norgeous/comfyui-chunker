@@ -41,6 +41,10 @@ def stretch_audio_to_fps(audio_dict: Optional[dict], source_fps: float, target_f
 def concat_audio(audio1: AudioInput, audio2: AudioInput) -> AudioInput:
     waveform_1 = audio1["waveform"]
     waveform_2 = audio2["waveform"]
+    if waveform_1.shape[-1] == 0:
+        return audio2
+    if waveform_2.shape[-1] == 0:
+        return audio1
     sample_rate_1 = audio1["sample_rate"]
     sample_rate_2 = audio2["sample_rate"]
     if sample_rate_1 != sample_rate_2:

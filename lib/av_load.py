@@ -50,8 +50,8 @@ def av_load(path: str, start: int = 0, end: Optional[int] = None) -> Tuple[Optio
         video_stream = container.streams.video[0]
         video_stream.thread_count = 0
         video_stream.thread_type = "AUTO"
-        fps = int(video_stream.average_rate)
         rate = float(video_stream.average_rate)
+        fps = int(rate)
         half = 0.5 / rate
 
         start_t = start / rate
